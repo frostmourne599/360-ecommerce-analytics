@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360° E-Commerce Analytics ReadMe</title>
+    <!-- Tailwind CSS for modern, clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for e-commerce aesthetics -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; /* Dark slate */
+            color: #f1f5f9;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar matching dark theme */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen p-4 md:p-8 flex justify-center items-start selection:bg-indigo-500/30">
+
+    <!-- Main Container -->
+    <div class="max-w-5xl w-full bg-slate-900/30 rounded-[3rem] shadow-2xl shadow-indigo-500/10 border border-slate-800/60 overflow-hidden backdrop-blur-xl">
+        
+        <!-- Header Section (Dark Violet Gradient) -->
+        <header class="bg-gradient-to-br from-indigo-600 to-violet-700 p-8 md:p-12 text-white relative overflow-hidden border-b border-indigo-400/20">
+            <!-- Decorative background elements -->
+            <div class="absolute -top-16 -right-16 opacity-10 transform rotate-12">
+                <i data-lucide="layout-dashboard" class="w-96 h-96"></i>
+            </div>
+            <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+            
+            <div class="relative z-10">
+                <div class="flex flex-wrap items-center gap-3 mb-6">
+                    <span class="bg-white/10 px-4 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase backdrop-blur-md border border-white/20 text-white shadow-sm flex items-center">
+                        <i data-lucide="folder-open" class="w-3.5 h-3.5 mr-2"></i> Data Portfolio
+                    </span>
+                    <span class="bg-indigo-950/30 px-4 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase backdrop-blur-md flex items-center text-indigo-100 border border-indigo-400/20">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 mr-2"></i> Jan 2024
+                    </span>
+                    <span class="bg-indigo-950/30 px-4 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase backdrop-blur-md flex items-center text-indigo-100 border border-indigo-400/20">
+                        <i data-lucide="briefcase" class="w-3.5 h-3.5 mr-2"></i> HR & Users
+                    </span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black leading-tight mb-3 tracking-tighter drop-shadow-lg text-white">
+                    360° E-Commerce Analytics
+                </h1>
+                <h2 class="text-xl md:text-2xl font-bold text-indigo-200 mb-6 flex items-center tracking-tight">
+                    From Revenue Health to Customer Retention
+                </h2>
+                <p class="text-sm md:text-base text-indigo-100/80 max-w-3xl leading-relaxed font-medium">
+                    A comprehensive diagnostic analysis investigating prolonged revenue stagnation (2021-2023). 
+                    This documentation outlines the data architecture, technical methodology, and the critical structural insights hidden beneath surface-level metrics.
+                </p>
+
+                <!-- Tags / Keywords Section -->
+                <div class="flex flex-wrap gap-2.5 mt-8">
+                    <span class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase bg-black/20 border border-white/10 text-indigo-100 backdrop-blur-sm shadow-sm hover:bg-black/30 transition-colors cursor-default">Business</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase bg-black/20 border border-white/10 text-indigo-100 backdrop-blur-sm shadow-sm hover:bg-black/30 transition-colors cursor-default">E-Commerce</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase bg-black/20 border border-white/10 text-indigo-100 backdrop-blur-sm shadow-sm hover:bg-black/30 transition-colors cursor-default">Data Cleaning</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase bg-black/20 border border-white/10 text-indigo-100 backdrop-blur-sm shadow-sm hover:bg-black/30 transition-colors cursor-default">Data Transformation</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase bg-black/20 border border-white/10 text-indigo-100 backdrop-blur-sm shadow-sm hover:bg-black/30 transition-colors cursor-default">End to End Analyze</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs (Dark & Sleek) -->
+        <div class="bg-slate-900/50 border-b border-slate-800/80 px-4 md:px-8 flex overflow-x-auto hide-scrollbar relative z-20">
+            <button onclick="openTab(event, 'summary')" class="tab-btn active border-b-[3px] border-indigo-500 text-indigo-400 font-black px-5 py-5 flex items-center whitespace-nowrap transition-all duration-200 text-sm tracking-wide" id="defaultOpen">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 mr-2"></i> Executive Summary
+            </button>
+            <button onclick="openTab(event, 'scope')" class="tab-btn text-slate-500 hover:text-slate-300 hover:bg-slate-800/30 font-bold px-5 py-5 flex items-center whitespace-nowrap transition-all duration-200 border-b-[3px] border-transparent text-sm tracking-wide">
+                <i data-lucide="target" class="w-4 h-4 mr-2"></i> Business Problem
+            </button>
+            <button onclick="openTab(event, 'methodology')" class="tab-btn text-slate-500 hover:text-slate-300 hover:bg-slate-800/30 font-bold px-5 py-5 flex items-center whitespace-nowrap transition-all duration-200 border-b-[3px] border-transparent text-sm tracking-wide">
+                <i data-lucide="database" class="w-4 h-4 mr-2"></i> Data & Methodology
+            </button>
+            <button onclick="openTab(event, 'insights')" class="tab-btn text-slate-500 hover:text-slate-300 hover:bg-slate-800/30 font-bold px-5 py-5 flex items-center whitespace-nowrap transition-all duration-200 border-b-[3px] border-transparent text-sm tracking-wide">
+                <i data-lucide="lightbulb" class="w-4 h-4 mr-2"></i> Key Insights
+            </button>
+            <!-- Tab Analysis Outputs -->
+            <button onclick="openTab(event, 'analysis')" class="tab-btn text-slate-500 hover:text-slate-300 hover:bg-slate-800/30 font-bold px-5 py-5 flex items-center whitespace-nowrap transition-all duration-200 border-b-[3px] border-transparent text-sm tracking-wide">
+                <i data-lucide="pie-chart" class="w-4 h-4 mr-2"></i> Analysis Outputs
+            </button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="p-6 md:p-12">
+            
+            <!-- TAB 1: Executive Summary -->
+            <div id="summary" class="tab-content active">
+                <div class="mb-8 flex items-center">
+                    <div class="bg-indigo-500/10 border border-indigo-500/20 p-3 rounded-2xl mr-4 text-indigo-400 shadow-inner">
+                        <i data-lucide="file-text" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-white tracking-tighter">Executive Summary</h3>
+                </div>
+                <div class="text-slate-400 leading-relaxed space-y-5 text-lg font-medium">
+                    <p>
+                        This project serves as a comprehensive diagnostic tool to investigate a prolonged period of revenue stagnation within an e-commerce ecosystem spanning from <strong class="text-white">2021 to 2023</strong>. 
+                    </p>
+                    <p>
+                        While surface-level metrics indicated a seemingly minor <strong class="text-rose-400 font-bold">1.32% dip in 2023 revenue</strong>, a deep-dive analysis into over <strong class="text-indigo-300 font-bold">2 million customer event logs</strong> revealed a critical structural flaw in the business model. The analysis transitions from high-level revenue health checks to granular customer behavior tracking, ultimately uncovering that the company's growth is severely bottlenecked.
+                    </p>
+                    
+                    <!-- Highlight Box -->
+                    <div class="bg-rose-500/5 border border-rose-500/20 p-8 rounded-[2rem] mt-10 shadow-lg relative overflow-hidden group hover:bg-rose-500/10 transition-colors duration-300">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-rose-500 to-orange-500"></div>
+                        <div class="flex items-start">
+                            <div class="bg-slate-900 p-3 rounded-2xl shadow-xl mr-5 flex-shrink-0 text-rose-400 border border-rose-500/20 group-hover:scale-110 transition-transform">
+                                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-rose-500 mb-2">The Core Finding (TL;DR)</h4>
+                                <p class="text-rose-100/90 text-base md:text-lg leading-relaxed font-semibold">
+                                    The 1.32% revenue drop is merely a symptom. The root cause is a <strong>catastrophic failure in customer activation</strong>, with approximately <strong class="bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-lg border border-rose-500/30">85% of newly acquired users</strong> churning after a single purchase. The business is heavily reliant on a shrinking pool of returning customers.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Business Problem -->
+            <div id="scope" class="tab-content">
+                <div class="mb-8 flex items-center">
+                    <div class="bg-violet-500/10 border border-violet-500/20 p-3 rounded-2xl mr-4 text-violet-400 shadow-inner">
+                        <i data-lucide="trending-down" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-white tracking-tighter">Business Problem & Scope</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Context Card 1 -->
+                    <div class="bg-slate-900/40 p-8 rounded-[2rem] border border-slate-800/60 shadow-xl hover:border-violet-500/30 transition-all">
+                        <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-6 flex items-center">
+                            <i data-lucide="calendar-clock" class="w-4 h-4 mr-2 text-violet-400"></i> The Timeline
+                        </h4>
+                        <ul class="space-y-5">
+                            <li class="flex flex-col border-b border-slate-800/50 pb-5">
+                                <span class="text-slate-500 text-[10px] uppercase tracking-widest font-bold mb-1.5">Data Analyzed</span> 
+                                <span class="font-black text-slate-200 text-lg">January 2021 - December 2023</span>
+                            </li>
+                            <li class="flex flex-col pt-2">
+                                <span class="text-slate-500 text-[10px] uppercase tracking-widest font-bold mb-1.5">Execution Date</span> 
+                                <span class="font-black text-slate-200 text-lg">January 2024</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Context Card 2 -->
+                    <div class="bg-slate-900/40 p-8 rounded-[2rem] border border-slate-800/60 shadow-xl hover:border-sky-500/30 transition-all">
+                        <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-6 flex items-center">
+                            <i data-lucide="crosshair" class="w-4 h-4 mr-2 text-sky-400"></i> Core Objective
+                        </h4>
+                        <p class="text-slate-400 text-base leading-relaxed font-medium">
+                            To diagnose the stagnant revenue growth over a 3-year period and determine if the recent <strong class="text-white">1.32% YoY decline</strong> is a normal market correction or a symptom of deeper underlying operational and retention issues.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-500/5 border border-indigo-500/20 p-8 rounded-[2.5rem] shadow-lg">
+                    <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-4 flex items-center">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2"></i> The Context
+                    </h4>
+                    <p class="text-slate-300 text-base md:text-lg leading-relaxed mb-4 font-medium">
+                        Between 2021 and 2023, the overall revenue has plateaued. For stakeholders, a ~1% drop in 2023 might seem like a minor fluctuation. 
+                    </p>
+                    <p class="text-slate-300 text-base md:text-lg leading-relaxed font-medium">
+                        However, in a fast-paced e-commerce environment, stagnation often masks hidden inefficiencies. The primary goal of this analysis was to dissect the revenue streams, separating new customer acquisition from existing customer retention, to assess the true structural health of the business.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TAB 3: Data & Methodology -->
+            <div id="methodology" class="tab-content">
+                <div class="mb-8 flex items-center">
+                    <div class="bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-2xl mr-4 text-emerald-400 shadow-inner">
+                        <i data-lucide="server" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-white tracking-tighter">Data Architecture & Methodology</h3>
+                </div>
+
+                <p class="text-slate-400 mb-10 text-lg leading-relaxed font-medium">
+                    To ensure robust testing and modeling, a comprehensive synthetic dataset was generated using Python. The heavy-lifting analysis was then entirely conducted within the <strong class="text-emerald-400">Microsoft Excel ecosystem</strong>, showcasing advanced data modeling, ETL via Power Query, and complex DAX capabilities.
+                </p>
+
+                <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-5 ml-2">Dataset Volume (4 Main Tables)</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
+                    <div class="bg-indigo-500/10 border border-indigo-500/30 rounded-[2rem] p-6 text-center shadow-xl hover:scale-[1.02] transition-transform duration-300 group">
+                        <div class="bg-[#020617] p-3 rounded-2xl w-12 h-12 flex items-center justify-center mx-auto mb-4 text-indigo-400 border border-indigo-500/20 group-hover:bg-indigo-500/20 transition-colors">
+                            <i data-lucide="mouse-pointer-click" class="w-5 h-5"></i>
+                        </div>
+                        <h5 class="font-black text-white text-3xl mb-1 tracking-tighter">2M+</h5>
+                        <p class="text-[9px] text-indigo-400 font-black uppercase tracking-[0.2em]">Event</p>
+                    </div>
+                    
+                    <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-[2rem] p-6 text-center shadow-xl hover:scale-[1.02] transition-transform duration-300 group">
+                        <div class="bg-[#020617] p-3 rounded-2xl w-12 h-12 flex items-center justify-center mx-auto mb-4 text-emerald-400 border border-emerald-500/20 group-hover:bg-emerald-500/20 transition-colors">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </div>
+                        <h5 class="font-black text-white text-3xl mb-1 tracking-tighter">103K+</h5>
+                        <p class="text-[9px] text-emerald-400 font-black uppercase tracking-[0.2em]">Transactions</p>
+                    </div>
+
+                    <div class="bg-sky-500/10 border border-sky-500/30 rounded-[2rem] p-6 text-center shadow-xl hover:scale-[1.02] transition-transform duration-300 group">
+                        <div class="bg-[#020617] p-3 rounded-2xl w-12 h-12 flex items-center justify-center mx-auto mb-4 text-sky-400 border border-sky-500/20 group-hover:bg-sky-500/20 transition-colors">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h5 class="font-black text-white text-3xl mb-1 tracking-tighter">100K</h5>
+                        <p class="text-[9px] text-sky-400 font-black uppercase tracking-[0.2em]">Customers</p>
+                    </div>
+
+                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-[2rem] p-6 text-center shadow-xl hover:scale-[1.02] transition-transform duration-300 group">
+                        <div class="bg-[#020617] p-3 rounded-2xl w-12 h-12 flex items-center justify-center mx-auto mb-4 text-amber-400 border border-amber-500/20 group-hover:bg-amber-500/20 transition-colors">
+                            <i data-lucide="package" class="w-5 h-5"></i>
+                        </div>
+                        <h5 class="font-black text-white text-3xl mb-1 tracking-tighter">2,000</h5>
+                        <p class="text-[9px] text-amber-400 font-black uppercase tracking-[0.2em]">Products</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#0B1120] border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-2xl relative overflow-hidden">
+                    <h4 class="text-white font-black mb-8 flex items-center text-xl tracking-tight">
+                        <div class="h-6 w-1.5 bg-emerald-500 rounded-full mr-4"></div>
+                        Technical Highlights
+                    </h4>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-start group">
+                            <div class="bg-slate-900 p-3 rounded-2xl text-sky-400 mr-5 flex-shrink-0 mt-1 border border-slate-800 shadow-inner group-hover:border-sky-500/30 transition-colors">
+                                <i data-lucide="filter" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <strong class="text-white block mb-1 text-base font-bold">Power Query (ETL Transformations)</strong>
+                                <p class="text-sm md:text-base text-slate-400 leading-relaxed font-medium">Performed heavy, multi-stage data transformations, cleaning, and table merging. Successfully handled and reduced massive event logs efficiently to prevent memory issues in the Excel environment.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start group">
+                            <div class="bg-slate-900 p-3 rounded-2xl text-amber-400 mr-5 flex-shrink-0 mt-1 border border-slate-800 shadow-inner group-hover:border-amber-500/30 transition-colors">
+                                <i data-lucide="function-square" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <strong class="text-white block mb-1 text-base font-bold">Advanced DAX Expressions</strong>
+                                <p class="text-sm md:text-base text-slate-400 leading-relaxed font-medium">Engineered complex DAX measures within Power Pivot to calculate dynamic user retention, Year-over-Year (YoY) variances, and to accurately segregate New vs. Existing customer revenue.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start group">
+                            <div class="bg-slate-900 p-3 rounded-2xl text-emerald-400 mr-5 flex-shrink-0 mt-1 border border-slate-800 shadow-inner group-hover:border-emerald-500/30 transition-colors">
+                                <i data-lucide="network" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <strong class="text-white block mb-1 text-base font-bold">Relational Data Modeling</strong>
+                                <p class="text-sm md:text-base text-slate-400 leading-relaxed font-medium">Built a robust relational star-schema connecting the massive fact tables (Events, Transactions) to dimension tables (Customers, Products) for seamless, instantaneous Pivot Table generation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: Key Insights -->
+            <div id="insights" class="tab-content">
+                <div class="mb-8 flex items-center">
+                    <div class="bg-amber-500/10 border border-amber-500/20 p-3 rounded-2xl mr-4 text-amber-400 shadow-inner">
+                        <i data-lucide="key" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-white tracking-tighter">Critical Insights & Findings</h3>
+                </div>
+
+                <p class="text-slate-300 mb-10 text-lg leading-relaxed bg-slate-800/30 p-6 rounded-[2rem] border border-slate-700/50 font-medium">
+                    The analysis successfully answered the primary business question. The data proves that the revenue stagnation is <strong class="text-amber-400">not</strong> an external market factor, but the result of a severe internal structural flaw in the customer lifecycle.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Insight 1 -->
+                    <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-amber-500/30 transition-all group">
+                        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
+                        <div class="flex items-center mb-5">
+                            <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 01</span>
+                            <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">The "One-Time Buyer" Trap</h4>
+                        </div>
+                        <p class="text-slate-400 text-base md:text-lg leading-relaxed pl-1 font-medium">
+                            There is a massive failure in activating newly acquired users into loyal customers. The business marketing is highly successful at generating initial interest and first-time checkouts, but the user journey essentially ends there. The post-purchase experience is completely failing to retain them.
+                        </p>
+                    </div>
+
+                    <!-- Insight 2 -->
+                    <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-rose-500/30 transition-all group">
+                        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-rose-500"></div>
+                        <div class="flex items-center mb-5">
+                            <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 02</span>
+                            <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">Dangerous Revenue Dependency</h4>
+                        </div>
+                        <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-6 pl-1 font-medium">
+                            In 2023, <strong class="text-white font-black bg-slate-800 px-2 py-0.5 rounded-lg border border-slate-700">47% of total revenue</strong> was generated by existing/returning customers. While this might seem like a healthy balance on the surface, diving into the cohort data reveals a terrifying trend:
+                        </p>
+                        <div class="flex items-center bg-rose-500/10 text-rose-100 px-6 py-5 rounded-[2rem] border border-rose-500/30 shadow-inner">
+                            <div class="bg-[#020617] p-3 rounded-2xl mr-5 shadow-sm text-rose-400 border border-rose-500/20">
+                                <i data-lucide="user-x" class="w-6 h-6 flex-shrink-0"></i>
+                            </div>
+                            <p class="text-base md:text-lg font-medium leading-relaxed">
+                                Almost <strong class="text-rose-400 font-black text-xl">85%</strong> of the new customer population fails to convert into active, recurring customers. They remain strictly one-time buyers, leaving the entire revenue burden on a tiny fraction of loyalists.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Insight 3 -->
+                    <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-indigo-500/30 transition-all group">
+                        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-500"></div>
+                        <div class="flex items-center mb-5">
+                            <span class="bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 03</span>
+                            <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">Structural Vulnerability (The Leaky Bucket)</h4>
+                        </div>
+                        <p class="text-slate-400 text-base md:text-lg leading-relaxed pl-1 font-medium">
+                            The stagnation from 2021 to 2023 is a direct consequence of this retention failure. The company is stuck in a cycle of spending heavily on acquiring new users just to replace the 85% that churn immediately. This "leaky bucket" scenario destroys profitability margins and prevents actual revenue scaling.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: Analysis Outputs -->
+            <div id="analysis" class="tab-content">
+                <div class="mb-8 flex items-center">
+                    <div class="bg-sky-500/10 border border-sky-500/20 p-3 rounded-2xl mr-4 text-sky-400 shadow-inner">
+                        <i data-lucide="line-chart" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-white tracking-tighter">Analysis Outputs & Deliverables</h3>
+                </div>
+                
+                <p class="text-slate-400 mb-10 text-lg leading-relaxed font-medium">
+                    Explore the detailed reports, interactive dashboards, and raw working files generated during this diagnostic analysis. Click on any of the items below to view or download the specific outputs.
+                </p>
+
+                <!-- Grid for Links/Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Link 1: Business Health Summary (Dashboard) -->
+                    <a href="business_summary.html" target="_blank" class="block bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 relative overflow-hidden hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all group">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-indigo-500/20 p-3 rounded-2xl mr-4 text-indigo-400 border border-indigo-500/20 group-hover:scale-110 group-hover:bg-indigo-500/30 transition-all">
+                                <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white tracking-tight group-hover:text-indigo-300 transition-colors">Business Health Summary</h4>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium leading-relaxed">Interactive dashboard monitoring core business health metrics, revenue trends, and YoY performance comparisons.</p>
+                        <!-- Hover Arrow Indicator -->
+                        <div class="absolute bottom-6 right-6 text-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1">
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </div>
+                    </a>
+
+                    <!-- Link 2: Overall Customer Analysis (Dashboard) -->
+                    <a href="overall_customer_analysis.html" target="_blank" class="block bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 relative overflow-hidden hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all group">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-emerald-500/20 p-3 rounded-2xl mr-4 text-emerald-400 border border-emerald-500/20 group-hover:scale-110 group-hover:bg-emerald-500/30 transition-all">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white tracking-tight group-hover:text-emerald-300 transition-colors">Overall Customer Analysis</h4>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium leading-relaxed">Interactive dashboard providing an in-depth breakdown of customer demographics, purchasing behavior, lifecycle segmentation, and cohort analysis.</p>
+                        <!-- Hover Arrow Indicator -->
+                        <div class="absolute bottom-6 right-6 text-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1">
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </div>
+                    </a>
+
+                    <!-- Link 3: Business Summary Report (PDF Download) -->
+                    <a href="business-health-summary.pdf" download="business-health-summary.pdf" class="block bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 relative overflow-hidden hover:border-violet-500/50 hover:bg-violet-500/5 transition-all group">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-violet-500/20 p-3 rounded-2xl mr-4 text-violet-400 border border-violet-500/20 group-hover:scale-110 group-hover:bg-violet-500/30 transition-all">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white tracking-tight group-hover:text-violet-300 transition-colors">Business Summary Report</h4>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium leading-relaxed">Comprehensive written documentation detailing the high-level business health, revenue trends, and overarching strategic findings.</p>
+                        <!-- Hover Download Indicator -->
+                        <div class="absolute bottom-6 right-6 text-violet-500 opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-y-1">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                        </div>
+                    </a>
+
+                    <!-- Link 4: Customer Analysis Report (PDF Download) -->
+                    <a href="customer-behavior-analysis.pdf" download="customer-behavior-analysis.pdf" class="block bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 relative overflow-hidden hover:border-rose-500/50 hover:bg-rose-500/5 transition-all group">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-rose-500/20 p-3 rounded-2xl mr-4 text-rose-400 border border-rose-500/20 group-hover:scale-110 group-hover:bg-rose-500/30 transition-all">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white tracking-tight group-hover:text-rose-300 transition-colors">Customer Analysis Report</h4>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium leading-relaxed">Detailed analytical report focusing specifically on customer segmentation, cohort retention, and the one-time buyer phenomenon.</p>
+                        <!-- Hover Download Indicator -->
+                        <div class="absolute bottom-6 right-6 text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-y-1">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                        </div>
+                    </a>
+                    
+                    <!-- Link 5: Analysis Workbook (Google Drive Link) - DIKETENGAHKAN DENGAN EFEK URGENSI -->
+                    <div class="md:col-span-2 flex justify-center mt-2 md:mt-0 relative">
+                        <a href="https://drive.google.com/drive/folders/13_kpoyzquB6RfJm6Om7VFsmD2ADpKZ9K?usp=sharing" target="_blank" class="block w-full md:w-[calc(50%-0.75rem)] bg-amber-500/10 border-2 border-amber-500/50 shadow-2xl shadow-amber-500/10 rounded-[2.5rem] p-6 relative overflow-hidden hover:border-amber-400 hover:bg-amber-500/20 transition-all group">
+                            
+                            <!-- Pulsing background effect -->
+                            <div class="absolute -inset-4 bg-amber-500/10 blur-xl opacity-40 group-hover:opacity-80 transition-opacity animate-pulse"></div>
+
+                            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
+                                <div class="flex items-center">
+                                    <div class="bg-amber-500/20 p-3 rounded-2xl mr-4 text-amber-400 border border-amber-500/40 group-hover:scale-110 group-hover:bg-amber-500/40 transition-all shadow-lg shadow-amber-500/20">
+                                        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-white tracking-tight group-hover:text-amber-300 transition-colors">Analysis Workbook</h4>
+                                </div>
+                                <!-- Required Badge -->
+                                <span class="inline-flex items-center text-[10px] font-black uppercase tracking-widest text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2.5 py-1 rounded-md">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse mr-1.5"></span> Required
+                                </span>
+                            </div>
+                            
+                            <p class="relative z-10 text-amber-100/80 text-sm font-medium leading-relaxed">
+                                <strong class="text-amber-400 block mb-1">⚠️ CRITICAL ACTION:</strong> 
+                                This file is <strong>CRITICALLY IMPORTANT</strong> and <strong>MUST BE DOWNLOADED</strong> so the dashboard visualizations can load and display correctly. It contains the raw Excel datasets, Power Query transformations, and DAX measures.
+                            </p>
+                            
+                            <!-- Hover External Link Indicator -->
+                            <div class="absolute bottom-6 right-6 text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 -group-hover:translate-y-1 z-10">
+                                <i data-lucide="external-link" class="w-5 h-5 animate-bounce"></i>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Footer -->
+        <div class="bg-slate-900/80 border-t border-slate-800/80 px-8 py-6 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4 font-bold rounded-b-[3rem] tracking-wide">
+            <p>DESIGNED AS TECHNICAL DOCUMENTATION FOR DATA ANALYTICS PORTFOLIO</p>
+            <p class="flex items-center bg-[#020617] px-4 py-2 rounded-xl shadow-inner border border-slate-800 text-indigo-400 uppercase tracking-[0.1em] text-[10px]">
+                <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 mr-2"></i> Excel & Data Modeling Project
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Ensure DOM is fully loaded before initializing icons to prevent render blocking
+        document.addEventListener('DOMContentLoaded', (event) => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        // Tab Switching Logic
+        function openTab(evt, tabName) {
+            // Prevent default behavior (just in case)
+            evt.preventDefault();
+
+            // CAPTURE current scroll position before doing anything
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+            var i, tabcontent, tablinks;
+            
+            // Hide all contents
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+                tabcontent[i].style.animation = 'none';
+                tabcontent[i].offsetHeight; /* trigger reflow */
+                tabcontent[i].style.animation = null; 
+            }
+
+            // Reset all buttons to inactive state
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active", "border-indigo-500", "text-indigo-400");
+                tablinks[i].classList.add("text-slate-500", "border-transparent");
+            }
+
+            // Show current tab, make button active
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active", "border-indigo-500", "text-indigo-400");
+            evt.currentTarget.classList.remove("text-slate-500", "border-transparent");
+
+            // INSTANTLY RESTORE the scroll position
+            window.scrollTo(0, currentScroll);
+        }
+    </script>
+</body>
+</html>
