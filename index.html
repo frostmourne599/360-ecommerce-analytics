@@ -24,6 +24,14 @@
         .tab-content.active {
             display: block;
         }
+        /* New CSS for Sub-Tabs */
+        .sub-tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .sub-tab-content.active {
+            display: block;
+        }
         @keyframes fadeIn {
             to { opacity: 1; transform: translateY(0); }
         }
@@ -279,60 +287,112 @@
 
             <!-- TAB 4: Key Insights -->
             <div id="insights" class="tab-content">
-                <div class="mb-8 flex items-center">
-                    <div class="bg-amber-500/10 border border-amber-500/20 p-3 rounded-2xl mr-4 text-amber-400 shadow-inner">
-                        <i data-lucide="key" class="w-7 h-7"></i>
+                <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="flex items-center">
+                        <div class="bg-amber-500/10 border border-amber-500/20 p-3 rounded-2xl mr-4 text-amber-400 shadow-inner">
+                            <i data-lucide="key" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-3xl font-black text-white tracking-tighter">Key Insights</h3>
                     </div>
-                    <h3 class="text-3xl font-black text-white tracking-tighter">Critical Insights & Findings</h3>
+                    
+                    <!-- Sub-tabs Navigation -->
+                    <div class="flex bg-slate-900/80 p-1.5 rounded-2xl border border-slate-700/50 w-full md:w-auto overflow-x-auto hide-scrollbar">
+                        <button onclick="openSubTab(event, 'findings')" class="sub-tab-btn active bg-amber-500/20 text-amber-400 border border-amber-500/30 shadow-sm font-bold px-4 py-2 rounded-xl text-sm transition-all whitespace-nowrap">
+                            1. Critical Insights & Findings
+                        </button>
+                        <button onclick="openSubTab(event, 'recommendations')" class="sub-tab-btn text-slate-500 hover:text-slate-300 font-bold px-4 py-2 rounded-xl text-sm transition-all border border-transparent whitespace-nowrap">
+                            2. Recommendations
+                        </button>
+                    </div>
                 </div>
 
-                <p class="text-slate-300 mb-10 text-lg leading-relaxed bg-slate-800/30 p-6 rounded-[2rem] border border-slate-700/50 font-medium">
-                    The analysis successfully answered the primary business question. The data proves that the revenue stagnation is <strong class="text-amber-400">not</strong> an external market factor, but the result of a severe internal structural flaw in the customer lifecycle.
-                </p>
+                <!-- SUB-TAB 1: Critical Insights & Findings -->
+                <div id="findings" class="sub-tab-content active">
+                    <p class="text-slate-300 mb-10 text-lg leading-relaxed bg-slate-800/30 p-6 rounded-[2rem] border border-slate-700/50 font-medium">
+                        The analysis successfully answered the primary business question. The data proves that the revenue stagnation is <strong class="text-amber-400">not</strong> an external market factor, but the result of a severe internal structural flaw in the customer lifecycle.
+                    </p>
 
-                <div class="space-y-6">
-                    <!-- Insight 1 -->
-                    <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-amber-500/30 transition-all group">
-                        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
-                        <div class="flex items-center mb-5">
-                            <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 01</span>
-                            <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">The "One-Time Buyer" Trap</h4>
-                        </div>
-                        <p class="text-slate-400 text-base md:text-lg leading-relaxed pl-1 font-medium">
-                            There is a massive failure in activating newly acquired users into loyal customers. The business marketing is highly successful at generating initial interest and first-time checkouts, but the user journey essentially ends there. The post-purchase experience is completely failing to retain them.
-                        </p>
-                    </div>
-
-                    <!-- Insight 2 -->
-                    <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-rose-500/30 transition-all group">
-                        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-rose-500"></div>
-                        <div class="flex items-center mb-5">
-                            <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 02</span>
-                            <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">Dangerous Revenue Dependency</h4>
-                        </div>
-                        <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-6 pl-1 font-medium">
-                            In 2023, <strong class="text-white font-black bg-slate-800 px-2 py-0.5 rounded-lg border border-slate-700">47% of total revenue</strong> was generated by existing/returning customers. While this might seem like a healthy balance on the surface, diving into the cohort data reveals a terrifying trend:
-                        </p>
-                        <div class="flex items-center bg-rose-500/10 text-rose-100 px-6 py-5 rounded-[2rem] border border-rose-500/30 shadow-inner">
-                            <div class="bg-[#020617] p-3 rounded-2xl mr-5 shadow-sm text-rose-400 border border-rose-500/20">
-                                <i data-lucide="user-x" class="w-6 h-6 flex-shrink-0"></i>
+                    <div class="space-y-6">
+                        <!-- Insight 1 -->
+                        <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-amber-500/30 transition-all group">
+                            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
+                            <div class="flex items-center mb-5">
+                                <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 01</span>
+                                <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">The "One-Time Buyer" Trap</h4>
                             </div>
-                            <p class="text-base md:text-lg font-medium leading-relaxed">
-                                Almost <strong class="text-rose-400 font-black text-xl">85%</strong> of the new customer population fails to convert into active, recurring customers. They remain strictly one-time buyers, leaving the entire revenue burden on a tiny fraction of loyalists.
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed pl-1 font-medium">
+                                There is a massive failure in activating newly acquired users into loyal customers. The business marketing is highly successful at generating initial interest and first-time checkouts, but the user journey essentially ends there. The post-purchase experience is completely failing to retain them.
+                            </p>
+                        </div>
+
+                        <!-- Insight 2 -->
+                        <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-rose-500/30 transition-all group">
+                            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-rose-500"></div>
+                            <div class="flex items-center mb-5">
+                                <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 02</span>
+                                <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">Dangerous Revenue Dependency</h4>
+                            </div>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-6 pl-1 font-medium">
+                                In 2023, <strong class="text-white font-black bg-slate-800 px-2 py-0.5 rounded-lg border border-slate-700">47% of total revenue</strong> was generated by existing/returning customers. While this might seem like a healthy balance on the surface, diving into the cohort data reveals a terrifying trend:
+                            </p>
+                            <div class="flex items-center bg-rose-500/10 text-rose-100 px-6 py-5 rounded-[2rem] border border-rose-500/30 shadow-inner">
+                                <div class="bg-[#020617] p-3 rounded-2xl mr-5 shadow-sm text-rose-400 border border-rose-500/20">
+                                    <i data-lucide="user-x" class="w-6 h-6 flex-shrink-0"></i>
+                                </div>
+                                <p class="text-base md:text-lg font-medium leading-relaxed">
+                                    Almost <strong class="text-rose-400 font-black text-xl">85%</strong> of the new customer population fails to convert into active, recurring customers. They remain strictly one-time buyers, leaving the entire revenue burden on a tiny fraction of loyalists.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Insight 3 -->
+                        <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-indigo-500/30 transition-all group">
+                            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-500"></div>
+                            <div class="flex items-center mb-5">
+                                <span class="bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 03</span>
+                                <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">Structural Vulnerability (The Leaky Bucket)</h4>
+                            </div>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed pl-1 font-medium">
+                                The stagnation from 2021 to 2023 is a direct consequence of this retention failure. The company is stuck in a cycle of spending heavily on acquiring new users just to replace the 85% that churn immediately. This "leaky bucket" scenario destroys profitability margins and prevents actual revenue scaling.
                             </p>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Insight 3 -->
-                    <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-indigo-500/30 transition-all group">
-                        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-500"></div>
-                        <div class="flex items-center mb-5">
-                            <span class="bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-[9px] font-black px-3 py-1.5 rounded-lg uppercase tracking-[0.2em] mr-4 shadow-sm">Insight 03</span>
-                            <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">Structural Vulnerability (The Leaky Bucket)</h4>
+                <!-- SUB-TAB 2: Recommendations -->
+                <div id="recommendations" class="sub-tab-content">
+                    <p class="text-slate-300 mb-10 text-lg leading-relaxed bg-slate-800/30 p-6 rounded-[2rem] border border-slate-700/50 font-medium">
+                        Based on the diagnostic findings, the following strategic actions are recommended to stabilize the revenue foundation and transition from high-volume churn to sustainable growth.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 gap-6">
+                        <!-- Rec 1 -->
+                        <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-emerald-500/30 transition-all group">
+                            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald-500"></div>
+                            <div class="flex items-center mb-4">
+                                <div class="bg-emerald-500/10 p-3 rounded-2xl mr-4 text-emerald-400 border border-emerald-500/20 group-hover:bg-emerald-500/20 transition-colors">
+                                    <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">Strategic Customer Activation</h4>
+                            </div>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed font-medium">
+                                Implement a robust post-purchase engagement framework designed to convert first-time buyers into recurring customers. By optimizing the first 30 days of the customer lifecycle through personalized nurturing and activation triggers, the business can significantly improve its repeat purchase rate, creating a more predictable and sustainable revenue trajectory.
+                            </p>
                         </div>
-                        <p class="text-slate-400 text-base md:text-lg leading-relaxed pl-1 font-medium">
-                            The stagnation from 2021 to 2023 is a direct consequence of this retention failure. The company is stuck in a cycle of spending heavily on acquiring new users just to replace the 85% that churn immediately. This "leaky bucket" scenario destroys profitability margins and prevents actual revenue scaling.
-                        </p>
+
+                        <!-- Rec 2 -->
+                        <div class="bg-slate-900/40 border border-slate-800/60 shadow-xl rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden hover:border-sky-500/30 transition-all group">
+                            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-sky-500"></div>
+                            <div class="flex items-center mb-4">
+                                <div class="bg-sky-500/10 p-3 rounded-2xl mr-4 text-sky-400 border border-sky-500/20 group-hover:bg-sky-500/20 transition-colors">
+                                    <i data-lucide="target" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-black text-white tracking-tight">Precision Acquisition & CLV Optimization</h4>
+                            </div>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed font-medium">
+                                Re-align marketing funnels to prioritize the acquisition of high-intent segments rather than volume-based growth. By identifying the characteristics of "Mature" customers who yield higher Lifetime Value (CLV) and refining targeting parameters accordingly, the company can bridge the gap between initial acquisition and long-term retention, effectively plugging the "leaky bucket."
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -497,6 +557,38 @@
             // Show current tab, make button active
             document.getElementById(tabName).classList.add("active");
             evt.currentTarget.classList.add("active", "border-indigo-500", "text-indigo-400");
+            evt.currentTarget.classList.remove("text-slate-500", "border-transparent");
+
+            // INSTANTLY RESTORE the scroll position
+            window.scrollTo(0, currentScroll);
+        }
+
+        // Sub-Tab Switching Logic
+        function openSubTab(evt, tabName) {
+            evt.preventDefault();
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+            var i, subtabcontent, subtablinks;
+            
+            // Hide all sub-tab contents
+            subtabcontent = document.getElementsByClassName("sub-tab-content");
+            for (i = 0; i < subtabcontent.length; i++) {
+                subtabcontent[i].classList.remove("active");
+                subtabcontent[i].style.animation = 'none';
+                subtabcontent[i].offsetHeight; /* trigger reflow */
+                subtabcontent[i].style.animation = null; 
+            }
+
+            // Reset all sub-tab buttons
+            subtablinks = document.getElementsByClassName("sub-tab-btn");
+            for (i = 0; i < subtablinks.length; i++) {
+                subtablinks[i].classList.remove("active", "bg-amber-500/20", "text-amber-400", "border-amber-500/30", "shadow-sm");
+                subtablinks[i].classList.add("text-slate-500", "border-transparent");
+            }
+
+            // Show current sub-tab and set button as active
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active", "bg-amber-500/20", "text-amber-400", "border-amber-500/30", "shadow-sm");
             evt.currentTarget.classList.remove("text-slate-500", "border-transparent");
 
             // INSTANTLY RESTORE the scroll position
